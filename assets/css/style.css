@@ -1,0 +1,140 @@
+:root {
+    --rail-primary: #17324d;
+    --rail-accent: #2f806e;
+    --rail-ink: #17212b;
+    --rail-soft: #f4f7f8;
+    --rail-line: #d8e0e3;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    background: var(--rail-soft);
+    color: var(--rail-ink);
+}
+
+.bg-rail {
+    background: var(--rail-primary);
+}
+
+.brand-panel {
+    background: linear-gradient(135deg, #17324d 0%, #235f6d 55%, #2f806e 100%);
+    border-radius: 8px;
+    color: #fff;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.surface {
+    background: #fff;
+    border: 1px solid var(--rail-line);
+    border-radius: 8px;
+    box-shadow: 0 12px 28px rgba(23, 50, 77, 0.07);
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.metric {
+    min-height: 112px;
+}
+
+.metric .value {
+    font-size: 1.9rem;
+    font-weight: 800;
+}
+
+.seat-map {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 10px;
+}
+
+.seat-tile {
+    position: relative;
+}
+
+.seat-tile input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.seat-label {
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--rail-line);
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    font-weight: 700;
+    justify-content: center;
+    min-height: 46px;
+    transition: all 0.15s ease;
+    width: 100%;
+}
+
+.seat-tile input:checked + .seat-label {
+    background: var(--rail-accent);
+    border-color: var(--rail-accent);
+    color: #fff;
+}
+
+.seat-tile input:disabled + .seat-label {
+    background: #e8ecef;
+    color: #8a949c;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}
+
+.status-dot {
+    border-radius: 999px;
+    display: inline-block;
+    height: 10px;
+    margin-right: 6px;
+    width: 10px;
+}
+
+.status-dot.available {
+    background: var(--rail-accent);
+}
+
+.status-dot.booked {
+    background: #8a949c;
+}
+
+.auth-card {
+    max-width: 460px;
+    margin: 0 auto;
+}
+
+.ticket-box {
+    border: 2px dashed #9eb2bc;
+    border-radius: 8px;
+}
+
+@media print {
+    .navbar,
+    footer,
+    .no-print,
+    .alert {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+    }
+
+    .surface {
+        box-shadow: none;
+    }
+}
